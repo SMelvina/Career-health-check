@@ -24,30 +24,30 @@ const pad2 = n => String(n).padStart(2, '0');
 
 function welcome() {
   show('Welcome',
-    el('p', { class: 'eyebrow' }, 'Business Performance & Growth Readiness'),
-    el('h1', {}, 'Business Health Check'),
-    el('p', { class: 'sub' }, 'You will answer 48 questions across eight areas of your business. Your results appear only after every question is answered, so earlier answers are not influenced by scores.'),
+    el('p', { class: 'eyebrow' }, 'Career Performance & Growth Readiness'),
+    el('h1', {}, 'Career Health Check'),
+    el('p', { class: 'sub' }, 'You will answer 50 questions across ten dimensions of your career. Your results appear only after every question is answered, so earlier answers are not influenced by scores.'),
     el('div', { class: 'meta-row' },
-      el('span', {}, '8 Dimensions'), el('span', { class: 'dot', 'aria-hidden': 'true' }, '\u00b7'),
-      el('span', {}, '6 Questions Each'), el('span', { class: 'dot', 'aria-hidden': 'true' }, '\u00b7'),
+      el('span', {}, '10 Dimensions'), el('span', { class: 'dot', 'aria-hidden': 'true' }, '\u00b7'),
+      el('span', {}, '5 Questions Each'), el('span', { class: 'dot', 'aria-hidden': 'true' }, '\u00b7'),
       el('span', {}, '~10 Minutes')),
     el('div', { class: 'nav-end' }, btn('Start assessment \u2192', instructions, 'primary')));
 }
 
-const SPECTRUM = ['#fbcfb0', '#f6ad83', '#ee8a4f', '#d1561b', '#b4400f'];
+const SPECTRUM = ['#f3d87d', '#e0b43b', '#c48f0b', '#9a6b00', '#6e4b00'];
 
 function instructions() {
   const hasProgress = ans.some(x => x != null);
   show('How to Answer',
     el('p', { class: 'eyebrow' }, 'Before You Begin'),
     el('h1', {}, 'How to answer'),
-    el('p', { class: 'sub' }, 'Rate how well each statement describes your business today, based on what actually happens, not what you intend.'),
+    el('p', { class: 'sub' }, 'Rate how well each statement describes your career today, based on what actually happens, not what you intend.'),
     el('div', { class: 'scale-spectrum', role: 'list', 'aria-label': 'Rating scale from 1 to 5' },
       ...cfg.scale.map((s, idx) => el('div', { class: 'spec-item', role: 'listitem' },
         el('div', { class: 'spec-bar', style: `background:${SPECTRUM[idx] || SPECTRUM[SPECTRUM.length - 1]}` }),
         el('div', { class: 'spec-title' }, `${s.value} \u00b7 ${s.label}`),
         el('div', { class: 'spec-meaning' }, s.meaning)))),
-    el('p', { class: 'guide-note' }, 'Answer based on where your business stands today. You can go back and change any answer before you finish.'),
+    el('p', { class: 'guide-note' }, 'Answer based on where your career stands today. You can go back and change any answer before you finish.'),
     el('div', { class: 'nav' },
       btn('\u2190 Back', welcome, 'ghost'),
       btn(hasProgress ? 'Continue \u2192' : 'Begin \u2192', () => { if (!hasProgress) i = 0; question(); }, 'primary')));
@@ -137,7 +137,7 @@ async function submit() {
   show('Submitting\u2026',
     el('p', { class: 'eyebrow' }, 'Assessment Complete'),
     el('h1', {}, 'Preparing your results'),
-    el('p', { class: 'sub' }, 'Scoring all eight business dimensions\u2026'));
+    el('p', { class: 'sub' }, 'Scoring all ten career dimensions\u2026'));
   try {
     const r = await fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ responses: ans }) });
     const j = await r.json(); if (!r.ok) throw new Error(j.error);
@@ -190,13 +190,13 @@ async function results(id) {
   show('Your Results',
     el('p', { class: 'eyebrow' }, 'Assessment Complete'),
     el('h1', {}, 'Your results'),
-    el('p', { class: 'ok' }, 'All 48 questions were recorded.'),
+    el('p', { class: 'ok' }, `All ${flat.length} questions were recorded.`),
     wheel(R.dimensions),
     el('div', { class: 'scroll' }, el('table', {}, el('caption', {}, 'Scores by dimension'),
       el('thead', {}, el('tr', {}, ...['Dimension', 'Score', 'Classification', 'Answered'].map(h => el('th', { scope: 'col' }, h)))),
       el('tbody', {}, ...R.dimensions.map(d => el('tr', {}, el('th', { scope: 'row' }, d.name),
         el('td', {}, d.scored ? d.pct.toFixed(1) + '%' : 'Not scored'),
-        el('td', {}, d.scored ? d.band.name : 'Not enough applicable questions'), el('td', {}, `${d.validCount} of 6`)))))),
+        el('td', {}, d.scored ? d.band.name : 'Not enough applicable questions'), el('td', {}, `${d.validCount} of 5`)))))),
     ...(R.strengths.length ? [el('h2', {}, 'Relative strengths'), el('ul', {}, ...R.strengths.map(li))] : []),
     ...(R.priority.length ? [el('h2', {}, 'Priority areas'), el('p', {}, 'Ranked by lowest score, not by proven business impact. Start with the first.'), el('ol', {}, ...R.priority.map(li))] : []),
     el('h2', {}, 'Dimension breakdown'), ...R.dimensions.map(card),

@@ -22,16 +22,16 @@ test('band boundaries use unrounded percentages', () => {
   assert.equal(n(75), 'Healthy'); assert.equal(n(89.99), 'Healthy'); assert.equal(n(90), 'Optimised'); assert.equal(n(100), 'Optimised');
 });
 test('validation rejects incomplete or invalid responses', () => {
-  const ok = Array(48).fill(3);
+  const ok = Array(50).fill(3);
   assert.equal(validate(ok, bank), null);
   assert.ok(validate(ok.slice(1), bank)); assert.ok(validate(ok.map((v, k) => k ? v : 0), bank));
   assert.ok(validate(ok.map((v, k) => k ? v : 6), bank)); assert.ok(validate(ok.map((v, k) => k ? v : null), bank));
   assert.equal(validate(ok.map((v, k) => k ? v : 'NA'), bank), null);
 });
 test('each dimension is scored independently and no overall score exists', () => {
-  const r = Array(48).fill(5).fill(1, 0, 6);
+  const r = Array(50).fill(5).fill(1, 0, 5);
   const out = scoreAssessment(r, bank);
-  assert.equal(out.dimensions.length, 8); assert.equal(out.dimensions[0].pct, 0); assert.equal(out.dimensions[1].pct, 100);
-  assert.equal(out.priority[0], 'strategy');
+  assert.equal(out.dimensions.length, 10); assert.equal(out.dimensions[0].pct, 0); assert.equal(out.dimensions[1].pct, 100);
+  assert.equal(out.priority[0], 'skills');
   assert.ok(!JSON.stringify(out).toLowerCase().includes('overall'));
 });

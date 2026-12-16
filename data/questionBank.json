@@ -9,68 +9,132 @@
     {"value":5,"label":"Excellent","meaning":"Capability is highly effective, measured and continuously improved"}
   ],
   "bands": [
-    {"name":"Critical","min":0,"color":"#8F2F0E","meaning":"Serious weaknesses requiring intervention"},
-    {"name":"Vulnerable","min":40,"color":"#D1561B","meaning":"Significant gaps affecting performance"},
-    {"name":"Developing","min":60,"color":"#EE8A4F","meaning":"Some capabilities exist but need strengthening"},
-    {"name":"Healthy","min":75,"color":"#F6AD83","meaning":"Strong foundations with improvement opportunities"},
-    {"name":"Optimised","min":90,"color":"#FBCFB0","meaning":"Mature capabilities with continuous improvement"}
+    {"name":"Critical","min":0,"color":"#6E4B00","meaning":"Serious weaknesses requiring intervention"},
+    {"name":"Vulnerable","min":40,"color":"#9A6B00","meaning":"Significant gaps affecting performance"},
+    {"name":"Developing","min":60,"color":"#C48F0B","meaning":"Some capabilities exist but need strengthening"},
+    {"name":"Healthy","min":75,"color":"#E0B43B","meaning":"Strong foundations with improvement opportunities"},
+    {"name":"Optimised","min":90,"color":"#F3D87D","meaning":"Mature capabilities with continuous improvement"}
   ],
   "dimensions": [
-    {"id":"strategy","name":"Strategy & Business Model","guide":"Does the business have a clear direction, a viable model and a coherent strategy for achieving its objectives?","questions":[
-      "How clearly defined are your business vision, purpose and long-term objectives?",
-      "How clearly defined is your business model, including how the business creates, delivers and captures value?",
-      "How clearly identified are your target market, value proposition and primary sources of competitive advantage?",
-      "How effectively does your business translate its long-term aspirations into measurable annual and quarterly objectives?",
-      "How effectively are business priorities established, communicated and aligned with available resources?",
-      "How regularly does the business review its strategy and make adjustments based on performance and changes in the business environment?"]},
-    {"id":"market","name":"Market & Customers","guide":"Does the business understand its market, customers and competitive environment well enough to remain relevant?","questions":[
-      "How well does your business understand the needs, preferences and purchasing behaviour of its target customers?",
-      "How systematically does your business research market trends, customer demands and emerging opportunities?",
-      "How clearly differentiated is your product or service from competing alternatives in the market?",
-      "How effectively does your business collect and use customer feedback to improve its offerings?",
-      "How effectively does your business attract, satisfy and retain its existing customers?",
-      "How well does your business measure customer satisfaction, repeat purchases and customer loyalty?"]},
-    {"id":"marketing","name":"Marketing & Sales","guide":"Can the business consistently generate demand, convert prospects and grow revenue?","questions":[
-      "How clearly defined and documented is your marketing and customer acquisition strategy?",
-      "How consistently does your business generate qualified leads and sales opportunities?",
-      "How effective is your sales process at converting prospects into paying customers?",
-      "How systematically does your business manage its sales pipeline, follow-ups and customer relationships?",
-      "How effectively does your business measure the performance and return on investment of its marketing and sales activities?",
-      "How predictable and diversified are your business's revenue streams?"]},
-    {"id":"finance","name":"Financial Health","guide":"Is the business financially stable, profitable and capable of managing its resources responsibly?","questions":[
-      "How accurately and consistently does your business record and monitor its income, expenses, assets and liabilities?",
-      "How effectively does your business monitor cash flow and ensure it has sufficient funds to meet its financial obligations?",
-      "How well does your business understand and monitor its profitability, margins and overall financial performance?",
-      "How effectively does your business prepare and manage budgets, financial forecasts and financial targets?",
-      "How effectively does your business control operating costs and allocate financial resources to its most important priorities?",
-      "How effectively does your business manage its working capital, funding requirements and financial risks to support continuity and growth?"]},
-    {"id":"operations","name":"Operations","guide":"Can the business consistently deliver quality products or services efficiently and reliably?","questions":[
-      "How clearly defined and documented are the core processes required to run your business?",
-      "How efficiently does your business utilise its people, equipment, materials, time and other operating resources?",
-      "How consistently does your business deliver products or services that meet established quality standards and customer expectations?",
-      "How effectively does your business monitor operational performance, productivity and service delivery timelines?",
-      "How effectively does your business identify, resolve and prevent recurring operational problems and bottlenecks?",
-      "How well can your business maintain consistent operations without excessive dependence on the owner or a few key individuals?"]},
-    {"id":"people","name":"Leadership & People","guide":"Does the business have the leadership, people and organisational capabilities required to achieve its objectives?","questions":[
-      "How clearly defined are the organisational structure, reporting relationships and decision-making responsibilities within your business?",
-      "How effectively does business leadership communicate direction, set expectations and guide the organisation towards its objectives?",
-      "How effectively does your business attract, recruit and retain people with the competencies required for its operations and growth?",
-      "How clearly defined are employees' roles, responsibilities, performance expectations and accountability measures?",
-      "How systematically does your business develop employees' skills, capabilities and leadership potential?",
-      "How effectively does your business measure individual and team performance and address performance gaps?"]},
-    {"id":"systems","name":"Systems & Governance","guide":"Does the business have the systems, controls and safeguards required to operate reliably and protect its interests?","questions":[
-      "How effectively does your business use appropriate technology and digital tools to improve productivity and operational efficiency?",
-      "How well integrated are your business systems for managing information, transactions, customers and operational activities?",
-      "How effectively does your business maintain accurate, accessible and secure business records and management information?",
-      "How clearly established and consistently implemented are your business policies, procedures and internal controls?",
-      "How effectively does your business identify, assess and manage financial, operational, legal, regulatory and reputational risks?",
-      "How adequately does your business meet applicable legal, statutory, tax, employment and industry regulatory requirements?"]},
-    {"id":"growth","name":"Growth & Sustainability","guide":"Is the business positioned to identify opportunities, adapt to change, scale and sustain long-term performance?","questions":[
-      "How effectively does your business identify, evaluate and pursue new market and growth opportunities?",
-      "How consistently does your business improve existing products, services and business processes or develop new offerings?",
-      "How prepared is your business to increase its operational capacity and serve a larger customer base without compromising quality or profitability?",
-      "How effectively does your business develop strategic partnerships and relationships that strengthen its market position and growth potential?",
-      "How resilient is your business in responding to economic changes, market disruptions, competitive pressures and unexpected challenges?",
-      "How adequately has your business established succession, continuity and long-term sustainability arrangements that reduce dependence on its current owner or leadership?"]}
+    {
+      "id": "skills",
+      "name": "Skills and Competency",
+      "guide": "Do your current skills, expertise and ongoing capability development match your career demands?",
+      "questions": [
+        "How well do your current skills and competencies align with the demands of your career or profession?",
+        "How confident are you in your ability to deliver high-quality work within your area of expertise?",
+        "How effectively do you apply your knowledge, experience and technical skills to solve problems?",
+        "How competitive are your skills compared to others in your industry or professional field?",
+        "How well are you developing the additional competencies required for your next career level?"
+      ]
+    },
+    {
+      "id": "strategy",
+      "name": "Strategy and Direction",
+      "guide": "Do you have clear career goals, intentional decisions and an actionable plan for your path?",
+      "questions": [
+        "How clearly defined are your short-term and long-term career goals?",
+        "How well does your current career path align with your personal aspirations and professional ambitions?",
+        "How intentional are you about the career opportunities and professional decisions you pursue?",
+        "How effectively do you translate your career goals into actionable plans and measurable milestones?",
+        "How regularly do you review your career direction and adjust your plans based on changing opportunities and circumstances?"
+      ]
+    },
+    {
+      "id": "execution",
+      "name": "Execution and Productivity",
+      "guide": "Do you prioritise effectively, manage your time and energy, and consistently deliver results?",
+      "questions": [
+        "How effectively do you prioritise tasks and responsibilities based on their importance and impact?",
+        "How consistently do you meet deadlines and deliver on your professional commitments?",
+        "How effectively do you manage your time, energy and available resources to achieve your career objectives?",
+        "How well do you translate ideas, plans and professional responsibilities into tangible results?",
+        "How consistently do you evaluate your productivity and identify opportunities to improve your work processes?"
+      ]
+    },
+    {
+      "id": "leadership",
+      "name": "Leadership and Influence",
+      "guide": "Do you take ownership, show initiative and positively influence people and decisions?",
+      "questions": [
+        "How effectively do you take ownership and responsibility for your work and decisions?",
+        "How confident are you in your ability to influence decisions and contribute meaningfully to important conversations?",
+        "How effectively do you demonstrate initiative and take the lead when opportunities or challenges arise?",
+        "How well do you inspire, support or positively influence colleagues and other professionals?",
+        "How prepared are you to take on greater leadership responsibilities within your professional environment?"
+      ]
+    },
+    {
+      "id": "relationships",
+      "name": "Relationships and Networks",
+      "guide": "Are you intentionally building, leveraging and contributing to a strong professional network?",
+      "questions": [
+        "How intentionally do you build and maintain meaningful professional relationships?",
+        "How strong is your network of professional contacts, mentors, peers and industry connections?",
+        "How effectively do you leverage professional relationships to exchange knowledge, access opportunities and create value?",
+        "How actively do you seek mentorship, guidance and constructive feedback from experienced professionals?",
+        "How consistently do you contribute value to your professional network rather than focusing only on what you can gain?"
+      ]
+    },
+    {
+      "id": "reputation",
+      "name": "Reputation and Personal Brand",
+      "guide": "Are your strengths, impact and professional identity clearly recognised in your field?",
+      "questions": [
+        "How clearly can people identify your professional strengths, expertise and unique value?",
+        "How consistently does your professional reputation reflect the quality and impact of your work?",
+        "How effectively do you communicate your expertise, achievements and professional contributions?",
+        "How visible are you within your industry, professional community or area of specialisation?",
+        "How intentionally do you manage your professional identity and digital presence to support your career aspirations?"
+      ]
+    },
+    {
+      "id": "financial",
+      "name": "Financial Intelligence",
+      "guide": "Does your career generate sustainable income, fair compensation and sound financial growth?",
+      "questions": [
+        "How well does your current career generate income that meets your financial needs and obligations?",
+        "How effectively do you negotiate your compensation and communicate your financial value?",
+        "How well do you understand the relationship between your skills, market value and earning potential?",
+        "How intentionally are you developing additional income streams or financial opportunities through your professional capabilities?",
+        "How effectively do you manage, save and invest the income generated through your career?"
+      ]
+    },
+    {
+      "id": "wellbeing",
+      "name": "Well-being and Sustainability",
+      "guide": "Is your work pace sustainable for your physical, mental and emotional well-being?",
+      "questions": [
+        "How satisfied are you with the balance between your professional responsibilities and personal life?",
+        "How effectively do you manage work-related stress, pressure and competing demands?",
+        "How consistently do you make time for rest, recovery and activities that support your well-being?",
+        "How sustainable is your current work pace without compromising your physical, mental and emotional well-being?",
+        "How well does your current professional environment support your overall quality of life?"
+      ]
+    },
+    {
+      "id": "learning",
+      "name": "Learning and Adaptability",
+      "guide": "Do you continuously learn, welcome feedback and adapt to industry changes?",
+      "questions": [
+        "How consistently do you invest time in learning and developing new professional skills?",
+        "How effectively do you adapt to changes in your industry, workplace and professional environment?",
+        "How open are you to constructive criticism, feedback and alternative approaches to doing your work?",
+        "How proactively do you identify emerging industry trends, technologies and opportunities that could affect your career?",
+        "How effectively do you apply new knowledge and lessons from experience to improve your professional performance?"
+      ]
+    },
+    {
+      "id": "purpose",
+      "name": "Purpose and Alignment",
+      "guide": "Does your career feel meaningful and aligned with your values and desired life?",
+      "questions": [
+        "How meaningful and fulfilling do you find the work you currently do?",
+        "How well does your career align with your personal values, beliefs and sense of purpose?",
+        "How clearly can you connect your daily professional activities to the bigger impact you want to make?",
+        "How satisfied are you with the contribution your career makes to your personal aspirations and desired lifestyle?",
+        "How confident are you that your current career direction is taking you towards the kind of professional and personal life you want?"
+      ]
+    }
   ]
 }
