@@ -89,6 +89,10 @@ main {
   outline: none;
 }
 
+main:focus, main:focus-visible {
+  outline: none;
+}
+
 .surface {
   margin: auto 0;
   min-height: 480px;
